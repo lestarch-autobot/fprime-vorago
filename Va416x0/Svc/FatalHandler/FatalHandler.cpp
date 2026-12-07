@@ -35,7 +35,7 @@ FatalHandler ::FatalHandler(const char* const compName) : FatalHandlerComponentB
 // Handler implementations for user-defined typed input ports
 // ----------------------------------------------------------------------
 
-void FatalHandler::FatalReceive_handler(FwIndexType portNum, FwEventIdType Id) {
+void FatalHandler::FatalReceive_handler(FwIndexType portNum, FwEventIdType Id, const Fw::LogBuffer& args) {
     Fw::Logger::log("FATAL %" PRI_FwEventIdType " handled.\n", Id);
     // Rely on the default implementation of abort(), which will send us to _exit in VectorTable.
     // Appropriate FATAL behaviors are included there.
