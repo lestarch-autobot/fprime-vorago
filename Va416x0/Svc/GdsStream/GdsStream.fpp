@@ -58,6 +58,9 @@ module Va416x0 {
         @ FATAL event announce port
         output port FatalAnnounce: Svc.FatalEvent
 
+        @ FATAL event announce port with event arguments; used instead of FatalAnnounce when connected
+        output port FatalAnnounceWithArgs: Svc.FatalEventWithArgs
+
         @ Output a received command packet
         output port SendCommandPacket: Fw.Com
 

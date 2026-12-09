@@ -746,7 +746,11 @@ void GdsStream::LogRecv_handler(FwIndexType portNum,
 
     // If this is a FATAL event, announce over the output port
     if (severity == Fw::LogSeverity::FATAL) {
-        this->FatalAnnounce_out(portNum, id, args);
+        if (this->isConnected_FatalAnnounceWithArgs_OutputPort(0)) {
+            this->FatalAnnounceWithArgs_out(0, id, args);
+        } else {
+            this->FatalAnnounce_out(portNum, id);
+        }
     }
 }
 
